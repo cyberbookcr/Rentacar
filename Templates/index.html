@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agencia de Alquiler de Autos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        h1 {
+            color: #222;
+        }
+        a {
+            text-decoration: none;
+            padding: 6px 10px;
+            border: 1px solid #444;
+            margin-right: 5px;
+            color: #222;
+        }
+        a:hover {
+            background-color: #eee;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #999;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+        .disponible {
+            color: green;
+            font-weight: bold;
+        }
+        .nodisponible {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Agencia de Alquiler de Autos</h1>
+
+    <a href="{{ url_for('crear') }}">Registrar nuevo auto</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Año</th>
+                <th>Placa</th>
+                <th>Precio por Día</th>
+                <th>Disponible</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for auto in autos %}
+            <tr>
+                <td>{{ auto.id }}</td>
+                <td>{{ auto.marca }}</td>
+                <td>{{ auto.modelo }}</td>
+                <td>{{ auto.anio }}</td>
+                <td>{{ auto.placa }}</td>
+                <td>${{ auto.precio_dia }}</td>
+                <td>
+                    {% if auto.disponible == 1 %}
+                        <span class="disponible">Sí</span>
+                    {% else %}
+                        <span class="nodisponible">No</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('editar', id=auto.id) }}">Editar</a>
+                    <a href="{{ url_for('eliminar', id=auto.id) }}" onclick="return confirm('¿Desea eliminar este auto?')">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
